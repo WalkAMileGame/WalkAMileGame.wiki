@@ -1,11 +1,11 @@
 ## Projektin installation
-- Clone the repository with the command:
+- Clone the repository with the command:  
 `git clone git@github.com:WalkAMileGame/WalkAMileGame.git
 - Install with the command:
 `poetry install --no-root
 - Add file `.env`, and place Mongo_uri inside it.
 
-# Environment
+### Environment
 - Enter the environment via:
 `eval &(poetry env activate)`
 
@@ -15,7 +15,7 @@
 - You may run the frontend server with:
 TODO
 
-#Docker
+### Docker
 - You may run the backend container via:
 `docker run -p 8000:8000 walkamile`
 - You may run the backend container via:
