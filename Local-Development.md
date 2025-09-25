@@ -35,3 +35,15 @@ docker run -p 8000:8000 walkamile
 - You may run the backend container via:  
 
 TODO
+
+### Tests
+- You may run the tests via:
+```
+invoke test
+```
+
+### Lint
+- Lint can be run via:
+```
+invoke lint
+```
