@@ -1,21 +1,21 @@
-## Kielet
-- Koodi ja koodin kommentit englanniksi
-- Dokumentaatio suomeksi
+## Language
+- The entire project from code to comments is in English
+- Except customer meetings documentation in Finnish
 
-## Teknologiat
+## Technologies
 - Frontend React
 - Backend Uvicorn
-- Tietokanta MongoDB
+- Database MongoDB
 
-## Git-käytännot
-- Main pidetään mahdollisimman siistinä ja toimivana. Toiminnallisuudet kehitetään muissa brancheissa, ja pusketaan mainiin kun niiden uskotaan toimivan. Branchit on jaoteltu eri alueiden mukaan (Frontend, Backend, Openshift)
-- Branchit ei ole kiveen hakattu, ja niitä voidaan luoda tarpeen mukaan lisää
+## Git rules
+- Main must be kept functional at all times. Features are developed in branches and are pushed into main when they are ready. (branches are divided into frontend, backend, and openshift)
+- Branches may be added, split, or retired when needed.
 
 
 ## Definition of done
-### Story on valmis kun:
-- Koodi on testattu unit- ja robot-testeillä 100% kattavuudella.
-- Testit ovat automatisoituja
-- Koodi on sisällytetty mainiin
-- Koodi täyttää laatu- ja tyylimäärittelyt
+### User stories are complete when:
+- Code has been tested with unit and robot tests with 100% coverage.
+- Tests are automated
+- Code is pushed into main
+- Code fulfills quality and style standards (Snake case)
 
