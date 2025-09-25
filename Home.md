@@ -13,7 +13,7 @@
 
 
 ## Definition of done
-# Story on valmis kun:
+### Story on valmis kun:
 - Koodi on testattu unit- ja robot-testeillä 100% kattavuudella.
 - Testit ovat automatisoituja
 - Koodi on sisällytetty mainiin
