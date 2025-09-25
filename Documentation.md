@@ -1,1 +1,2 @@
-This wiki is the most up-to-date source of documentation, but there is also the folder [Documentation](https://github.com/WalkAMileGame/WalkAMileGame/tree/main/documentation), and the [Customer meetings](https://github.com/WalkAMileGame/WalkAMileGame/tree/main/documentation/customer_meetings)
+This wiki is the most up-to-date source of documentation, but there are also the folders:  
+[Documentation](https://github.com/WalkAMileGame/WalkAMileGame/tree/main/documentation), and the [Customer meetings](https://github.com/WalkAMileGame/WalkAMileGame/tree/main/documentation/customer_meetings)
