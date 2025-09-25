@@ -1,4 +1,4 @@
-## Projektin installation
+## Project installation
 - Clone the repository with the command:  
 ```
 git clone git@github.com:WalkAMileGame/WalkAMileGame.git
