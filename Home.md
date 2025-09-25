@@ -1,6 +1,6 @@
 ## Language
 - The entire project from code to comments is in English
-- Except customer meetings documentation in Finnish
+- The development team may discuss in Finnish amongst themselves
 
 ## Technologies
 - Frontend React
