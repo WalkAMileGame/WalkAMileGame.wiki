@@ -1,7 +1,9 @@
 ## Projektin installation
 - Clone the repository with the command:  
+```
+git clone git@github.com:WalkAMileGame/WalkAMileGame.git
 
-`git clone git@github.com:WalkAMileGame/WalkAMileGame.git`
+```
 - Install with the command:  
 
 `poetry install --no-root`  
