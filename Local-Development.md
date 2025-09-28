@@ -51,7 +51,7 @@ oc create secret generic db-uri-secret \
 - First, check the deployments via:
 ```
 oc get pods
-``
+```
 - You can connect your port to a port used by the openshift development via:
 ```
 oc port-forward deployment/walkamile-dep 8000:8000
