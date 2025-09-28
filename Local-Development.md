@@ -41,11 +41,13 @@ TODO
 - Apply deployment with:
 ```
 oc apply -f <deployment.yaml>
+```
 - Insert the secret MongoDB uri via:
 ```
 oc create secret generic db-uri-secret \
   --from-literal=DB_URL='<PUT_SECRET_URI_HERE>ssl=true'
-``
+```
+### Looking inside a deployment in Openshift
 - First, check the deployments via:
 ```
 oc get pods
