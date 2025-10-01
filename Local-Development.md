@@ -37,6 +37,11 @@ docker run -p 8000:8000 walkamile
 TODO
 
 ## Openshift
+- First of all, you must connect to openshift. Obtain the login command from:
+```
+https://console-openshift-console.apps.ocp-test-0.k8s.it.helsinki.fi/
+```
+- Run the command in your terminal
 ### Deployment
 - Apply deployment with:
 ```
