@@ -4,6 +4,7 @@
 
 ## Technologies
 - Frontend React
+- Frontend development Vite
 - Backend Uvicorn
 - Database MongoDB
 
