@@ -20,12 +20,12 @@ eval &(poetry env activate)
 - You may run the backend server with:  
 
 ```
-uvicorn backend.main:app
+invoke server --backend
 ```
 - You may run the frontend server with:  
-
-TODO
-
+```
+invoke server --frontend
+```
 ### Docker
 - You may run the backend container via:  
 
