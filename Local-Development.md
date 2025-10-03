@@ -32,10 +32,10 @@ TODO
 ```
 docker run -p 8000:8000 walkamile
 ```
-- You may run the backend container via:  
-
-TODO
-
+- You may run the frontend container via:  
+```
+docker run walkamile-frontend
+```
 ## Openshift
 - First of all, you must connect to openshift. Obtain the login command from:
 ```
@@ -63,6 +63,10 @@ oc port-forward deployment/walkamile-dep 8000:8000
 ```
 And then navigate to localhost:8000
 
+- For the frontend pod, use this one instead:
+```
+oc port-forward pod/walkamile-frontend 5173:5173
+```
 ### Tests
 - You may run the tests via:
 ```
