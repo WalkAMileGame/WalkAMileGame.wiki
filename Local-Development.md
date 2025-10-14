@@ -13,7 +13,7 @@ poetry install --no-root
 ### Environment
 - Enter the environment via:  
 ```
-eval &(poetry env activate)
+eval $(poetry env activate)
 ```
 
 ### Server
