@@ -38,6 +38,7 @@ graph TD
 ### Directories
 
 - `frontend/src` - Main directory of frontend, contains launching file
+  - `assets` - Pictures
   - `components` - React components
   - `styles` - Styling files
   - `__tests__` - Unit tests for the frontend
