@@ -30,9 +30,8 @@ graph TD
 
 ### Technologies
 
-- Node.js
-- Vite
 - React
+- Vite
 - ES Modules
 
 ### Directories
