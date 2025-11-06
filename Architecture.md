@@ -25,6 +25,46 @@ graph TD
     C -- Pydantic / PyMongo <--> D
 ```
 
+### Authorization/Authentication
+```mermaid
+graph TD
+    subgraph Client ["Client (Browser)"]
+        A[localStorage<br/>JWT Token Storage]
+    end
+
+    subgraph Frontend ["Frontend (React SPA)"]
+        B1[AuthContext Provider<br/>- Token State Management<br/>- login/logout methods<br/>- Session Restoration]
+        B[UI Components<br/>Pages, Forms, etc.]
+        B1 -.wraps.-> B
+    end
+
+    subgraph Backend
+        C[API Server<br/>FastAPI + Uvicorn]
+        E[security.py<br/>- create_access_token JWT<br/>- verify_password bcrypt<br/>- get_password_hash bcrypt<br/>-
+get_current_active_user]
+        F[OAuth2PasswordBearer<br/>Token Extraction]
+        G[Protected Routes<br/>/users/me]
+        H[Other Routes<br/>/rooms/*, /boards/*, etc.]
+    end
+
+    subgraph MongoDB
+        U[(Users Collection)]
+        O[(Other Collections<br/>Points, Boards, Rooms, Instructions)]
+    end
+
+    A <-.-> B1
+    B1 -->|POST /login<br/>email + password| C
+    C --> E
+    E -->|Query/Authenticate| U
+    E -->|JWT Access Token| B1
+    B1 -->|GET /users/me<br/>Authorization: Bearer token| F
+    F -->|Extract & Validate| E
+    E -->|Authorized User| G
+    G -->|User Data| B1
+    B -->|Other Requests| H
+    H -->|Game Data| O
+```
+
 ---
 ## Frontend
 
