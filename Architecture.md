@@ -3,26 +3,31 @@
 ## Architecture diagram
 
 ```mermaid
-graph TD
-    subgraph Client
-        A[Browser]
-    end
+  graph TD
+      subgraph Client
+          A[Browser]
+      end
 
-    subgraph Frontend
-        B[Vite + React]
-    end
+      subgraph Frontend
+          B[Vite + React]
+          R[React Router]
+          C[AuthContext Provider]
 
-    subgraph Backend
-        C[Python + Fast API + Uvicorn]
-    end
+          B --> R
+          B --> C
+      end
 
-    subgraph Database
-        D[(MongoDB)]
-    end
+      subgraph Backend
+          D[FastAPI + Uvicorn]
+      end
 
-    A <--> B
-    B -- fetch() / Uvicorn + Fast API (GET, PUT, DELETE) <--> C
-    C -- Pydantic / PyMongo <--> D
+      subgraph Database
+          E[(MongoDB)]
+      end
+
+      A <--> B
+      B -- "fetch()<br/>(GET, POST, PUT, DELETE)" --> D
+      D -- "Pydantic / PyMongo" --> E
 ```
 
 ### Authorization/Authentication
