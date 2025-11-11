@@ -133,27 +133,52 @@ Frontend Components:
 
 ### Technologies
 
-- React
-- Vite
-- ES Modules
+- Core: React 19, Vite 7, ES Modules
+- Routing: React Router DOM 7
+- Testing: Vitest, jsdom, React Testing Library
+- Code Quality: ESLint, Stylelint
+- Dev Tools: Vite plugin for React with Fast Refresh
+
+
 
 ### Directories
 
 - `frontend/src` - Main directory of frontend, contains launching file
-  - `assets` - Pictures
-  - `components` - React components
+  - `assets` - Images
+  - `components` - Large React components to display whole pages
+    - `ui` - Smaller reusable React components to render as part of pages
+  - `context` - React Context providers for Auth system
   - `styles` - Styling files
   - `__tests__` - Unit tests for the frontend
 
-### Stage management
+### State management
 
-React components store their state locally, there is no global state management
+Global state managed with React Context API
+  - Global state stored:
+    - user - Current user info (email, role)
+    - token - JWT authentication token
+    - loading - Loading state during session restore
+    - error - Error messages
 
-### Testaus
+Local components use React useState for:
+  - Form inputs
+  - UI toggles
+  - Component-specific data
 
-Project uses Vitest along with React Testing Library for component testing
+### Testing
+
+Testing framework & tools:
+- Vitest - Test runner and framework
+- React Testing Library - Component rendering and queries (render, screen, waitFor)
+- @testing-library/user-event - Simulating user interactions (clicks, typing)
+- jsdom - Browser environment simulation
+
+Test location and structure:
 - Tests are located in their own directory `frontend/src/__tests__`
 - Vitest's vi utilities are used for frontend mocking
+- Test files use .test.jsx naming convention
+
+Mocking with Vitest's vi utilities
 
 ---
 
