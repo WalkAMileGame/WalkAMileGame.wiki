@@ -32,43 +32,101 @@
 
 ### Authorization/Authentication
 ```mermaid
-graph TD
-    subgraph Client ["Client (Browser)"]
-        A[localStorage<br/>JWT Token Storage]
-    end
+  graph TD
+      subgraph Client ["Client (Browser)"]
+          A[localStorage<br/>JWT Token Storage]
+      end
 
-    subgraph Frontend ["Frontend (React SPA)"]
-        B1[AuthContext Provider<br/>- Token State Management<br/>- login/logout methods<br/>- Session Restoration]
-        B[UI Components<br/>Pages, Forms, etc.]
-        B1 -.wraps.-> B
-    end
+      subgraph Frontend ["Frontend (React SPA)"]
+          B1[AuthContext Provider<br/>- Token State Management<br/>- login/logout methods<br/>- Session Restoration]
+          PR[ProtectedRoute Component<br/>- Role-based UI Guard<br/>- Checks allowedRoles<br/>- Client-side only]
+          B[UI Components<br/>Pages, Forms, etc.]
+          B1 -.wraps.-> B
+          PR -.guards.-> B
+      end
 
-    subgraph Backend
-        C[API Server<br/>FastAPI + Uvicorn]
-        E[security.py<br/>- create_access_token JWT<br/>- verify_password bcrypt<br/>- get_password_hash bcrypt<br/>-
-get_current_active_user]
-        F[OAuth2PasswordBearer<br/>Token Extraction]
-        G[Protected Routes<br/>/users/me]
-        H[Other Routes<br/>/rooms/*, /boards/*, etc.]
-    end
+      subgraph Backend ["Backend (FastAPI + Uvicorn)"]
+          API[API Server<br/>Route Handling]
 
-    subgraph MongoDB
-        U[(Users Collection)]
-        O[(Other Collections<br/>Points, Boards, Rooms, Instructions)]
-    end
+          OAuth[OAuth2PasswordBearer<br/>Extract JWT from<br/>Authorization header]
 
-    A <-.-> B1
-    B1 -->|POST /login<br/>email + password| C
-    C --> E
-    E -->|Query/Authenticate| U
-    E -->|JWT Access Token| B1
-    B1 -->|GET /users/me<br/>Authorization: Bearer token| F
-    F -->|Extract & Validate| E
-    E -->|Authorized User| G
-    G -->|User Data| B1
-    B -->|Other Requests| H
-    H -->|Game Data| O
+          SEC[security.py<br/>- get_current_active_user<br/>- verify_password bcrypt<br/>- create_access_token JWT]
+
+          G[Protected Route<br/>/users/me<br/>Returns validated user]
+          H[Unprotected Routes<br/>/rooms/*, /boards/*<br/>/load_users, /accept_user<br/>NO JWT required]
+
+          LOGIN[Login Route<br/>/login<br/>Authenticates existing users]
+      end
+
+      subgraph MongoDB
+          U[(Users Collection)]
+          O[(Other Collections<br/>Rooms, Boards, etc.)]
+      end
+
+      A <-.stores/retrieves.-> B1
+
+      %% Login Flow
+      B1 -->|1. POST /login<br/>email + password| API
+      API -->|2. Route to /login| LOGIN
+      LOGIN -->|3. Find existing user<br/>by email| U
+      U -->|4. User document<br/>with hashed password| LOGIN
+      LOGIN -->|5. verify_password| SEC
+      SEC -->|6. Password valid| LOGIN
+      LOGIN -->|7. create_access_token| SEC
+      SEC -->|8. JWT token| LOGIN
+      LOGIN -->|9. Return token + user| API
+      API -->|10. Response<br/>access_token + user| B1
+
+      %% Protected Route Flow
+      B1 -->|11. GET /users/me<br/>Authorization: Bearer token| API
+      API -->|12. Route to /users/me| OAuth
+      OAuth -->|13. Extract token| SEC
+      SEC -->|14. Query user by email| U
+      U -->|15. User document| SEC
+      SEC -->|16. Validated user| G
+      G -->|17. User data| API
+      API -->|18. Response<br/>user only| B1
+
+      %% Unprotected Routes Flow
+      B -->|fetch without JWT<br/>rooms, boards, energy| API
+      API -->|Route request| H
+      H <-->|CRUD operations| O
+      H -->|Return data| API
+      API -->|Response<br/>game data, boards, rooms| B
+
+      style PR fill:#4169e1,stroke:#333,stroke-width:2px,color:#fff
+      style B1 fill:#9370db,stroke:#333,stroke-width:2px,color:#fff
+      style G fill:#dc143c,stroke:#333,stroke-width:2px,color:#fff
+      style H fill:#2e8b57,stroke:#333,stroke-width:2px,color:#fff
+      style SEC fill:#ff8c00,stroke:#333,stroke-width:3px,color:#fff
+      style OAuth fill:#ff6347,stroke:#333,stroke-width:2px,color:#fff
+      style LOGIN fill:#8b008b,stroke:#333,stroke-width:2px,color:#fff
 ```
+
+Frontend Components:
+
+  - 🔵 Royal Blue (#4169e1) - ProtectedRoute Component (client-side UI guard that checks roles)
+  - 🟣 Medium Purple (#9370db) - AuthContext Provider (manages auth state and tokens)
+
+  Backend Routes:
+
+  - 🟣 Dark Magenta (#8b008b) - Login Route /login (authenticates users, creates JWT tokens)
+  - 🔴 Crimson (#dc143c) - Protected Route /users/me (requires JWT validation)
+  - 🟢 Sea Green (#2e8b57) - Unprotected Routes (no authentication required)
+
+  Backend Auth Components:
+
+  - 🟠 Dark Orange (#ff8c00) - security.py (the auth brain - password verification, JWT operations)
+  - 🔴 Tomato (#ff6347) - OAuth2PasswordBearer (extracts JWT from Authorization header)
+
+
+  Color Logic:
+  - Purple shades = State/context management (frontend auth provider, login route)
+  - Red shades = Token-based protection (protected routes, OAuth token extractor)
+  - Orange = Core security functions
+  - Blue = Client-side routing guard
+  - Green = No authentication needed
+
 
 ---
 ## Frontend
