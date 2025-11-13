@@ -30,8 +30,6 @@
       D -- "Pydantic / PyMongo" --> E
 ```
 
-Gameplay information is Would 
-
 ### Authorization/Authentication
 ```mermaid
   graph TD
