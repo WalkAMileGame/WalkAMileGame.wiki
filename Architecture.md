@@ -103,6 +103,8 @@
       style LOGIN fill:#8b008b,stroke:#333,stroke-width:2px,color:#fff
 ```
 
+After login (steps 1-10 in chart) a JWT token is saved into the localStorage. On app load/refresh localStorage is checked for a token and if found, it is validated with steps 11-18 in chart for session restoration.
+
 Frontend Components:
 
   - 🔵 Royal Blue (#4169e1) - ProtectedRoute Component (client-side UI guard that checks roles)
