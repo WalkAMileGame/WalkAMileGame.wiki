@@ -210,6 +210,6 @@ Test location and structure:
 ### Tests
 
 Backend uses pytest for unit and integration testing
-- TestClient simulates HTTP requests
-- MongoDB database and database operations are mocked with @patch
-- Tests are separated from production code into their own directory `backend/tests`
+- TestClient (from FastAPI) simulates HTTP requests without running a real server
+- MongoDB connections are mocked globally via conftest.py, and specific database operations are mocked per-test with @patch
+- Tests are separated from production code in their own directory `backend/backend_tests/`
