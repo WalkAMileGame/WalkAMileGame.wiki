@@ -192,12 +192,6 @@ Test location and structure:
 - python-jose & bcrypt: authentication and security
 - MongoDB: Database
 
-### Directories
-
-- `backend` - Main directory, contains backend launch file
-    - `app` - Contains backend logic and database handling
-    - `backend_tests` - Unit tests for backend
-
 ### Component roles
 
 - Uvicorn is the ASGI web server that runs FastAPI and handles HTTP requests
@@ -206,6 +200,12 @@ Test location and structure:
   responses for FastAPI
 - bcrypt provides password hashing for secure credential storage
 - python-jose handles JWT (JSON Web Token) token generation and verification for session management
+
+### Directories
+
+- `backend` - Main directory, contains backend launch file
+    - `app` - Contains backend logic and database handling
+    - `backend_tests` - Unit tests for backend
 
 ### Stored data
 
