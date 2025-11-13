@@ -30,6 +30,8 @@
       D -- "Pydantic / PyMongo" --> E
 ```
 
+Gameplay information is Would 
+
 ### Authorization/Authentication
 ```mermaid
   graph TD
@@ -206,6 +208,11 @@ Test location and structure:
   responses for FastAPI
 - bcrypt provides password hashing for secure credential storage
 - python-jose handles JWT (JSON Web Token) token generation and verification for session management
+
+### Stored data
+
+- Room and team data are stored in the database for persistence during the sessions
+- Login data is stored in the database for long term persistence
 
 ### Tests
 
