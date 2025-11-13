@@ -204,6 +204,8 @@ Test location and structure:
 - FastAPI is a web framework that routes HTTP requests to handlers, validates request data using Pydantic, and automatically serializes responses to JSON
 - Pydantic defines data models that provide automatic validation and parsing of request data, and serialization of
   responses for FastAPI
+- bcrypt provides password hashing for secure credential storage
+- python-jose handles JWT (JSON Web Token) token generation and verification for session management
 
 ### Tests
 
