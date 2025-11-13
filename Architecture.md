@@ -186,20 +186,13 @@ Test location and structure:
 
 ### Technologies
 - Python
-- FastAPI
-- Uvicorn: ASGI server
-- Pydantic: used by FastAPI for data validation
-- python-jose & bcrypt: authentication and security
-- MongoDB: Database
-
-### Component roles
-
-- Uvicorn is the ASGI web server that runs FastAPI and handles HTTP requests
-- FastAPI is a web framework that routes HTTP requests to handlers, validates request data using Pydantic, and automatically serializes responses to JSON
-- Pydantic defines data models that provide automatic validation and parsing of request data, and serialization of
+- Uvicorn: The ASGI web server that runs FastAPI and handles HTTP requests
+- FastAPI: A web framework that routes HTTP requests to handlers, validates request data using Pydantic, and automatically serializes responses to JSON
+- Pydantic: Defines data models that provide automatic validation and parsing of request data, and serialization of
   responses for FastAPI
-- bcrypt provides password hashing for secure credential storage
-- python-jose handles JWT (JSON Web Token) token generation and verification for session management
+- bcrypt: Provides password hashing for secure credential storage
+- python-jose: Handles JWT (JSON Web Token) token generation and verification for session management
+- MongoDB: Database
 
 ### Directories
 
