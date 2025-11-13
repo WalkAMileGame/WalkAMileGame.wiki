@@ -192,7 +192,7 @@ Test location and structure:
   responses for FastAPI
 - bcrypt: Provides password hashing for secure credential storage
 - python-jose: Handles JWT (JSON Web Token) token generation and verification for session management
-- MongoDB: Database
+- MongoDB: Database, provides persistent storage
 
 ### Directories
 
