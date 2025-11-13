@@ -200,9 +200,10 @@ Test location and structure:
 
 ### Component roles
 
-- Uvicorn is the backend web server that runs Fast API and handles raw network connections
-- Fast API is a framework to define routes HTTP requests to correct handlers and converts responses to JSON for Uvicorn to send HTTP response back to request maker
-- Pydantic provides data validation for Fast API requests
+- Uvicorn is the ASGI web server that runs FastAPI and handles HTTP requests
+- FastAPI is a web framework that routes HTTP requests to handlers, validates request data using Pydantic, and automatically serializes responses to JSON
+- Pydantic defines data models that provide automatic validation and parsing of request data, and serialization of
+  responses for FastAPI
 
 ### Tests
 
