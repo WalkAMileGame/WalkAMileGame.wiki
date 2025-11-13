@@ -187,8 +187,10 @@ Test location and structure:
 ### Technologies
 - Python
 - FastAPI
-- Uvicorn
-- Pydantic
+- Uvicorn: ASGI server
+- Pydantic: used by FastAPI for data validation
+- python-jose & bcrypt: authentication and security
+- MongoDB: Database
 
 ### Directories
 
