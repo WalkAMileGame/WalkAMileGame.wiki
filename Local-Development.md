@@ -30,11 +30,11 @@ invoke server --frontend
 - You may run the backend container via:  
 
 ```
-docker run -p 8000:8000 walkamile
+docker run --rm -it --env-file .env walkamileorg/walkamile-backend:staging
 ```
 - You may run the frontend container via:  
 ```
-docker run walkamile-frontend
+docker run --rm -it walkamileorg/walkamile-frontend:staging
 ```
 ## Openshift
 - First of all, you must connect to openshift. Obtain the login command from:
