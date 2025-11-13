@@ -180,8 +180,6 @@ Test location and structure:
 - Vitest's vi utilities are used for frontend mocking
 - Test files use .test.jsx naming convention
 
-Mocking with Vitest's vi utilities
-
 ---
 
 ## Backend
