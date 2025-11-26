@@ -72,6 +72,7 @@ oc port-forward pod/walkamile-frontend 5173:5173
 ```
 invoke test
 ```
+You can also add a flag at the end of the command to test something specific. The available flags are `--frontend`, `--backend` and `--e2e`
 
 ### Lint
 - Lint can be run via:
