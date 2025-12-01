@@ -82,6 +82,6 @@
   3. backend/manual_cleanup_test.py - Manual testing script with real DB
 
   Run them in order:
-  1. First: poetry run invoke test --backend (automated)
-  2. Then: python -m backend.manual_cleanup_test (manual verification)
+  1. First: `poetry run invoke test --backend` (automated)
+  2. Then: `poetry run python3 -m backend.manual_cleanup_test` (manual verification)
   3. Finally: Deploy and check server logs (production monitoring)
