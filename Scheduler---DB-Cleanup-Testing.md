@@ -60,8 +60,8 @@
 
   After deploying, verify the scheduler is working:
 
-  Start your server:
-  poetry run uvicorn backend.main:app --reload
+  Start your server:  
+  `poetry run uvicorn backend.main:app --reload`
 
   Check logs for these messages:  
   INFO - Scheduler started: cleanup runs every 2 hours  
