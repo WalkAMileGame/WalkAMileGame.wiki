@@ -21,7 +21,8 @@
 
   This tests the cleanup with actual database operations:
 
-  `poetry run python3 -m backend.manual_cleanup_test`
+  `poetry run python3 -m backend.manual_tests.manual_cleanup_test
+`
 
   What it does:
   1. Connects to your real MongoDB database
@@ -77,11 +78,12 @@
 
   There are now 3 test files:
 
-  1. backend/backend_tests/backend_cleanup_test.py - Unit tests for cleanup function
-  2. backend/backend_tests/backend_scheduler_test.py - Integration tests for scheduler
-  3. backend/manual_cleanup_test.py - Manual testing script with real DB
+  1. `backend/backend_tests/backend_cleanup_test.py` - Unit tests for cleanup function
+  2. `backend/backend_tests/backend_scheduler_test.py` - Integration tests for scheduler
+  3. `backend/manual_tests/manual_cleanup_test.py` - Manual testing script with real DB
 
   Run them in order:
   1. First: `poetry run invoke test --backend` (automated)
-  2. Then: `poetry run python3 -m backend.manual_cleanup_test` (manual verification)
+  2. Then: `poetry run python3 -m backend.manual_tests.manual_cleanup_test
+` (manual verification)
   3. Finally: Deploy and check server logs (production monitoring)
