@@ -21,7 +21,7 @@
 
   This tests the cleanup with actual database operations:
 
-  `python -m backend.manual_cleanup_test`
+  `poetry run python3 -m backend.manual_cleanup_test`
 
   What it does:
   1. Connects to your real MongoDB database
