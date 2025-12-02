@@ -193,6 +193,7 @@ Test location and structure:
 - bcrypt: Provides password hashing for secure credential storage
 - python-jose: Handles JWT (JSON Web Token) token generation and verification for session management
 - MongoDB: Database, provides persistent storage
+- APScheduler: Handles scheduled background tasks (database cleanup every 2 hours)
 - Playwright: end to end testing
 
 ### Directories
