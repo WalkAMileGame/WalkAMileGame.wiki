@@ -1,28 +1,4 @@
-## Language
-- The entire project from code to comments is in English
-- The development team may discuss in Finnish amongst themselves
+Walk A Mile Game is a interactive game where players can step in to the shoes of an international students moving aboard. In the game players use energy to complete required tasks. This project is developed for the software development project course of university of Helsinki. You can find more detailed descriptions and documentation of the project on the side panel --> 
 
-## Technologies
-- Frontend React
-- Frontend development Vite
-- Backend Uvicorn
-- Database MongoDB
-
-## Git rules
-- Main must be kept functional at all times. Features are developed in branches and are pushed into main when they are ready. (branches are divided into frontend, backend, and openshift)
-- Branches may be added, split, or retired when needed.
-
-
-## Definition of done
-### User stories are complete when:
-- Code has been tested with unit and e2e tests with 70% coverage.
-- Tests are automated
-- Code is pushed into main
-- Code fulfills quality and style standards (Snake case)
-
-
-## Branch practices
-
-* Everyting is merged into dev to fix any inconsistancies
-* dev is pulled into main only when in working order
-* from main a release is made at the end of each sprint
+### How does the game work?
+Players can join in the game with an unique code given by the game host. You can find the website [here!](https://walkamile.ext.ocp-test-0.k8s.it.helsinki.fi/)
