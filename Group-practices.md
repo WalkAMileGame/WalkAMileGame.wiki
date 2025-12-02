@@ -16,4 +16,7 @@
 * The code is good quality
 * The acceptance criteria is written into user story
 
+## Customer meeting documentations and agendas
+Find them [here](https://github.com/WalkAMileGame/WalkAMileGame/tree/main/documentation/customer_meetings)
+
 
