@@ -200,7 +200,8 @@ Test location and structure:
 - `backend` - Main directory, contains backend launch file
     - `app` - Contains backend logic and database handling
     - `backend_tests` - Unit tests for backend
-    - `e2e_tests`- contains e2e tests
+    - `e2e_tests` - contains e2e tests
+    - `manual_tests` - contains manual verification scripts (for scheduler and database clean up) using real database data
 
 
 
