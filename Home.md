@@ -15,7 +15,7 @@
 
 ## Definition of done
 ### User stories are complete when:
-- Code has been tested with unit and robot tests with 100% coverage.
+- Code has been tested with unit and e2e tests with 70% coverage.
 - Tests are automated
 - Code is pushed into main
 - Code fulfills quality and style standards (Snake case)
