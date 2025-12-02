@@ -193,12 +193,16 @@ Test location and structure:
 - bcrypt: Provides password hashing for secure credential storage
 - python-jose: Handles JWT (JSON Web Token) token generation and verification for session management
 - MongoDB: Database, provides persistent storage
+- Playwright: end to end testing
 
 ### Directories
 
 - `backend` - Main directory, contains backend launch file
     - `app` - Contains backend logic and database handling
     - `backend_tests` - Unit tests for backend
+    - `e2e_tests`- contains e2e tests
+
+
 
 ### Stored data
 
@@ -207,7 +211,8 @@ Test location and structure:
 
 ### Tests
 
-Backend uses pytest for unit and integration testing
+Backend uses pytest for unit and integration testing and playwright for e2e
 - TestClient (from FastAPI) simulates HTTP requests without running a real server
 - MongoDB connections are mocked globally via conftest.py, and specific database operations are mocked per-test with @patch
 - Tests are separated from production code in their own directory `backend/backend_tests/`
+- Playwright for e2e
