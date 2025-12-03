@@ -201,7 +201,7 @@ Test location and structure:
 - `backend` - Main directory, contains backend launch file
     - `app` - Contains backend logic and database handling
     - `backend_tests` - Unit tests for backend
-    - `e2e_tests` - contains e2e tests
+    - `e2e_tests` - contains end-to-end tests
     - `manual_tests` - contains manual verification scripts (for scheduler and database clean up) using real database data
 
 
@@ -214,8 +214,27 @@ Test location and structure:
 
 ### Tests
 
-Backend uses pytest for unit and integration testing and playwright for e2e
+Testing framework and tools:
+- Pytest for unit and integration testing
+- Playwright for end-to-end testing
 - TestClient (from FastAPI) simulates HTTP requests without running a real server
-- MongoDB connections are mocked globally via conftest.py, and specific database operations are mocked per-test with @patch
-- Tests are separated from production code in their own directory `backend/backend_tests/`
-- Playwright for e2e
+
+Mocking strategy for unit tests:
+- MongoDB database mocked using unittest.mock (MagicMock and @patch)
+- Global mocking for database connections at test session start
+- Per-test mocking for specific database operations with @patch
+- Authentication bypassed via dependency overrides for protected endpoints
+
+End-to-End and integration testing:
+- Pytest with Playwright for browser automation
+- Uses real backend and frontend servers
+- Tests full stack integration
+
+Manual testing:
+- Manually run scripts for database cleanup verification with real database
+- See [Scheduler and DB Cleanup testing](https://github.com/WalkAMileGame/WalkAMileGame/wiki/Scheduler-and-DB-Cleanup-Testing) for detailed testing guide
+
+Test Organization:
+- Unit tests in `backend_tests/` with mocked dependencies
+- End-to-end tests in `e2e_tests/` with real servers
+- Manual tests in `manual_tests/` for cleanup verification with real database
