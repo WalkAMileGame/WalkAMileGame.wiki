@@ -208,8 +208,9 @@ Test location and structure:
 
 ### Stored data
 
-- Room and team data are stored in the database for persistence during the sessions
-- Login data is stored in the database for long term persistence
+- Room and team data embedded into it including team's current energy are stored in the database for persistence during the sessions
+- Board configuration templates are saved into the database for long term persistence
+- User authentication data is stored in the database for long term persistence
 
 ### Tests
 
