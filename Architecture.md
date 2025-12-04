@@ -138,7 +138,7 @@ Frontend Components:
 - Core: React 19, Vite 7, ES Modules
 - Routing: React Router DOM 7
 - Testing: Vitest, jsdom, React Testing Library
-- Code Quality: ESLint, Stylelint
+- Code Quality: ESLint
 - Dev Tools: Vite plugin for React with Fast Refresh
 
 
