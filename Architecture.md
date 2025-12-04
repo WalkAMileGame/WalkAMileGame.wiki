@@ -167,6 +167,94 @@ Local components use React useState for:
   - UI toggles
   - Component-specific data
 
+### Page navigation
+
+```mermaid
+  graph LR
+      %% Public Pages
+      Home["Home"]
+      About["About Us"]
+      Login["Login"]
+      Lobby["Lobby"]
+      Spectate["Spectate Game"]
+      Game["Game"]
+      Comparison["Game Comparison"]
+
+      %% Protected Pages
+      Dashboard["Dashboard"]
+      HostGame["Host Game"]
+      EditUsers["User Management"]
+      Circumstances["Edit Circumstances"]
+      GameBoard["Gameboard Editor"]
+      SelectCircumstances["Select Circumstances"]
+      GamemasterDashboard["Gamemaster Dashboard"]
+
+      %% Navigation from Home
+      Home -->|"About Us"| About
+      Home -->|"Login"| Login
+      Home -->|"Join Game (not started)"| Lobby
+      Home -->|"Join Game (started)"| Spectate
+
+      %% About page
+      About -->|"Home"| Home
+
+      %% Login Flow
+      Login -->|"Success (Admin/Gamemaster)"| Dashboard
+
+      %% Dashboard
+      Dashboard -->|"Host Game"| HostGame
+      Dashboard -->|"Users (Admin)"| EditUsers
+      Dashboard -->|"Circumstances"| Circumstances
+      Dashboard -->|"Gameboards"| GameBoard
+
+      %% Host Game Flow
+      HostGame -->|"Create Room"| Lobby
+      HostGame -->|"Back"| Dashboard
+
+      %% GameBoard Flow
+      GameBoard -->|"Circumstances"| SelectCircumstances
+      SelectCircumstances -->|"Save"| GameBoard
+      SelectCircumstances -->|"Cancel"| GameBoard
+
+      %% Lobby Flow
+      Lobby -->|"Game Started"| Game
+      Lobby -->|"Begin Game (Admin/Gamemaster)"| GamemasterDashboard
+
+      %% Spectator Flow
+      Spectate -->|"Game Not Started"| Lobby
+      Spectate -->|"Home"| Home
+      Spectate -->|"Watch Team"| Game
+      Spectate -->|"Compare"| Comparison
+
+      %% Game Flow
+      Game -->|"Compare"| Comparison
+
+      %% Gamemaster Dashboard Flow
+      GamemasterDashboard -->|"Compare"| Comparison
+
+      style Home fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#000
+      style Login fill:#FFA726,stroke:#E65100,stroke-width:2px,color:#000
+      style Dashboard fill:#E91E63,stroke:#880E4F,stroke-width:2px,color:#fff
+      style EditUsers fill:#D32F2F,stroke:#B71C1C,stroke-width:2px,color:#fff
+      style GameBoard fill:#E91E63,stroke:#880E4F,stroke-width:2px,color:#fff
+      style HostGame fill:#E91E63,stroke:#880E4F,stroke-width:2px,color:#fff
+      style Circumstances fill:#E91E63,stroke:#880E4F,stroke-width:2px,color:#fff
+      style SelectCircumstances fill:#E91E63,stroke:#880E4F,stroke-width:2px,color:#fff
+      style GamemasterDashboard fill:#E91E63,stroke:#880E4F,stroke-width:2px,color:#fff
+      style Game fill:#2196F3,stroke:#0D47A1,stroke-width:2px,color:#fff
+      style Lobby fill:#2196F3,stroke:#0D47A1,stroke-width:2px,color:#fff
+      style Spectate fill:#2196F3,stroke:#0D47A1,stroke-width:2px,color:#fff
+      style Comparison fill:#2196F3,stroke:#0D47A1,stroke-width:2px,color:#fff
+      style About fill:#9E9E9E,stroke:#424242,stroke-width:2px,color:#000
+```
+Color explanation:
+- Green (Home): Public entry point/homepage
+- Orange (Login): Authentication page
+- Pink (Dashboard, Host Game, Gameboard Editor, Edit Circumstances, Select Circumstances, Gamemaster Dashboard): Admin/Gamemaster protected pages
+- Red (User Management): Admin-only page
+- Blue (Lobby, Spectate Game, Game, Game Comparison): Public game pages
+- Grey (About Us): Informational page
+
 ### Testing
 
 Testing framework & tools:
