@@ -145,13 +145,13 @@ Frontend Components:
 
 ### Directories
 
-- `frontend/src` - Main directory of frontend, contains launching file
-  - `assets` - Images
-  - `components` - Large React components to display whole pages
-    - `ui` - Smaller reusable React components to render as part of pages
-  - `context` - React Context providers for Auth system
+- `frontend/src` - Main source directory, contains application entry point and configuration
+  - `assets` - Image assets
+  - `components` - Page-level React components
+  - `components/ui` - Smaller reusable React components
+  - `context` - React Context providers for authentication
   - `styles` - Styling files
-  - `__tests__` - Unit tests for the frontend
+  - `__tests__` - Unit tests for components
 
 ### State management
 
