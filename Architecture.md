@@ -148,9 +148,10 @@ Frontend Components:
 - `frontend/src` - Main source directory, contains application entry point and configuration
   - `assets` - Image assets
   - `components` - Page-level React components
-  - `components/ui` - Smaller reusable React components
+    - `ui` - Smaller reusable React components
   - `context` - React Context providers for authentication
   - `styles` - Styling files
+    - `icons` - Icons used in the user interface
   - `__tests__` - Unit tests for components
 
 ### State management
