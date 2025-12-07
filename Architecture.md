@@ -156,12 +156,17 @@ Frontend Components:
 
 ### State management
 
-Global state managed with React Context API
+Global state managed with React Context API (AuthContext)
   - Global state stored:
     - user - Current user info (email, role)
     - token - JWT authentication token
     - loading - Loading state during session restore
     - error - Error messages
+
+  - AuthContext also provides:
+    - authFetch() - Wrapper for API calls that automatically handles authentication headers and token refresh
+    - Session persistence via localStorage
+
 
 Local components use React useState for:
   - Form inputs
