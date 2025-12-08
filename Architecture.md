@@ -230,13 +230,15 @@ Local components use React useState for:
       Spectate -->|"Game Not Started"| Lobby
       Spectate -->|"Home"| Home
       Spectate -->|"Watch Team"| Game
-      Spectate -->|"Compare"| Comparison
+      Spectate -->|"Game Ended - Compare"| Comparison
 
       %% Game Flow
       Game -->|"Compare"| Comparison
+      Game -->|"Back to Dashboard (Gamemaster)"| GamemasterDashboard
 
       %% Gamemaster Dashboard Flow
       GamemasterDashboard -->|"Compare"| Comparison
+      GamemasterDashboard -->|"Spectate Team"| Game
 
       style Home fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#000
       style Login fill:#FFA726,stroke:#E65100,stroke-width:2px,color:#000
@@ -260,6 +262,12 @@ Color explanation:
 - Red (User Management): Admin-only page
 - Blue (Lobby, Spectate Game, Game, Game Comparison): Public game pages
 - Grey (About Us): Informational page
+
+**Note:** All pages (except active game pages) include a global navigation header with:
+- Home link - Returns to the home page
+- Dashboard link - Returns to the dashboard (visible as user email when logged in)
+- Logout button - Logs out and returns to home
+
 
 ### Testing
 
