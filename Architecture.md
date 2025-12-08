@@ -275,11 +275,12 @@ Testing framework & tools:
 - Vitest - Test runner and framework
 - React Testing Library - Component rendering and queries (render, screen, waitFor)
 - @testing-library/user-event - Simulating user interactions (clicks, typing)
+- @testing-library/jest-dom - Custom DOM matchers for assertions
 - jsdom - Browser environment simulation
+- vi (Vitest) - Mocking utilities
 
 Test location and structure:
 - Tests are located in their own directory `frontend/src/__tests__`
-- Vitest's vi utilities are used for frontend mocking
 - Test files use .test.jsx naming convention
 
 ---
